@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Hard Refresh Settings</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="popup-container">
+        <header class="popup-header">
+            <h2>🔄 Auto Hard Refresh</h2>
+            <p class="subtitle">Detect website changes automatically</p>
+        </header>
+        
+        <main class="popup-content">
+            <div class="setting-group">
+                <div class="toggle-container">
+                    <label class="toggle-label">
+                        <span>Enable Auto Detection</span>
+                        <input type="checkbox" id="enableToggle" class="toggle-input">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="setting-group">
+                <label for="checkInterval" class="setting-label">
+                    Check Interval (seconds)
+                </label>
+                <div class="input-container">
+                    <input type="number" id="checkInterval" min="5" max="300" value="30" class="number-input">
+                    <span class="input-suffix">sec</span>
+                </div>
+                <p class="setting-description">How often to check for website changes</p>
+            </div>
+            
+            <div class="setting-group">
+                <label for="whitelist" class="setting-label">
+                    Whitelisted Websites
+                </label>
+                <div class="whitelist-container">
+                    <input type="text" id="whitelistInput" placeholder="example.com" class="text-input">
+                    <button id="addWhitelist" class="btn btn-add">Add</button>
+                </div>
+                <div id="whitelistList" class="whitelist-list"></div>
+                <p class="setting-description">Only monitor these websites (leave empty to monitor all)</p>
+            </div>
+            
+            <div class="stats-group">
+                <h3>Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-label">Websites Monitored</span>
+                        <span id="monitoredCount" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Changes Detected</span>
+                        <span id="changesCount" class="stat-value">0</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer class="popup-footer">
+            <button id="saveSettings" class="btn btn-primary">Save Settings</button>
+            <button id="resetSettings" class="btn btn-secondary">Reset</button>
+        </footer>
+        
+        <div id="notification" class="notification"></div>
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>

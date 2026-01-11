@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Auto Hard Refresh on Release",
+  "version": "1.0",
+  "description": "Automatically hard refreshes websites when new releases are detected with user confirmation",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "notifications"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Auto Hard Refresh Settings"
+  },
+  "icons": {
+    "16": "Images/Hardrefresh.png",
+    "48": "Images/Hardrefresh.png",
+    "128": "Images/Hardrefresh.png"
+  }
+}
